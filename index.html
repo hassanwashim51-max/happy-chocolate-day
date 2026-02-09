@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Chocolate Day, Bubu 🍫</title>
+<style>
+  :root{
+    --choco:#5a2d1f;
+    --light:#ffffff;
+    --cream:#f3e6dc;
+  }
+  *{box-sizing:border-box;font-family: "Segoe UI", sans-serif;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background: linear-gradient(135deg, var(--cream), var(--light));
+    color: var(--choco);
+    overflow-x:hidden;
+  }
+
+  /* Opening Screen */
+  .opening{
+    position:fixed;
+    inset:0;
+    background: linear-gradient(135deg, #3b1c14, #7a3a26);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    z-index:1000;
+    transition: opacity 1s ease, visibility 1s ease;
+  }
+  .opening.hide{
+    opacity:0;
+    visibility:hidden;
+  }
+  .opening h1{
+    font-size:2.2rem;
+    margin-bottom:10px;
+    animation: pop 1.2s ease;
+  }
+  .opening p{
+    opacity:0.9;
+    margin-bottom:20px;
+  }
+  .open-btn{
+    border:none;
+    padding:12px 22px;
+    border-radius:999px;
+    background:#fff;
+    color:#5a2d1f;
+    font-size:1rem;
+    cursor:pointer;
+    transition: transform .2s ease;
+  }
+  .open-btn:hover{ transform: scale(1.05); }
+
+  .float-choco{
+    position:absolute;
+    font-size:2rem;
+    animation: float 6s linear infinite;
+    opacity:0.7;
+  }
+  @keyframes float{
+    from{ transform: translateY(100vh) rotate(0deg); }
+    to{ transform: translateY(-10vh) rotate(360deg); }
+  }
+  @keyframes pop{
+    0%{ transform: scale(0.7); opacity:0; }
+    100%{ transform: scale(1); opacity:1; }
+  }
+
+  header{
+    text-align:center;
+    padding:40px 20px 20px;
+  }
+  h1{ margin:0; font-size:2.4rem; }
+  h2{ margin:10px 0 0; font-weight:400; }
+
+  .card{
+    background:#fff;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    padding:22px;
+    margin:16px auto;
+    max-width:900px;
+    width:90%;
+    animation: fadeInUp 1s ease both;
+  }
+  @keyframes fadeInUp{
+    from{ opacity:0; transform: translateY(20px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .hero{ text-align:center; }
+  .choco-row{
+    font-size:2.2rem;
+    margin:10px 0;
+    letter-spacing:6px;
+  }
+  .note{
+    background: var(--cream);
+    border-radius:14px;
+    padding:18px;
+    line-height:1.6;
+  }
+  .silk{
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:999px;
+    background:linear-gradient(90deg, #3b1c14, #7a3a26);
+    color:#fff;
+    font-size:0.9rem;
+    margin:6px 4px;
+  }
+  .gifts{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px,1fr));
+    gap:14px;
+    margin-top:10px;
+  }
+  .gift{
+    background: #fff;
+    border:2px dashed var(--choco);
+    border-radius:14px;
+    padding:16px 10px;
+    text-align:center;
+    cursor:pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+    user-select:none;
+  }
+  .gift:hover{
+    transform: translateY(-3px);
+    box-shadow:0 6px 12px rgba(0,0,0,0.1);
+  }
+  .gift .icon{ font-size:2rem; }
+  .gift.open{
+    border-style:solid;
+    background: var(--cream);
+  }
+  footer{
+    margin:20px 0 40px;
+    text-align:center;
+    opacity:0.8;
+  }
+  .small{ font-size:0.9rem; }
+</style>
+</head>
+<body>
+
+<!-- Opening Screen -->
+<div class="opening" id="opening">
+  <h1>🍫 A Sweet Surprise for Bubu 🤍</h1>
+  <p>From your Dudu</p>
+  <button class="open-btn" id="openBtn">Open My Chocolate Gift 🍫</button>
+
+  <!-- Floating chocolates -->
+  <div class="float-choco" style="left:10%; animation-delay:0s;">🍫</div>
+  <div class="float-choco" style="left:30%; animation-delay:2s;">🍩</div>
+  <div class="float-choco" style="left:50%; animation-delay:4s;">🍪</div>
+  <div class="float-choco" style="left:70%; animation-delay:1s;">🍫</div>
+  <div class="float-choco" style="left:85%; animation-delay:3s;">🍩</div>
+</div>
+
+<header>
+  <h1>🍫 Happy Chocolate Day, Bubu 🤍</h1>
+  <h2>From your Dudu</h2>
+</header>
+
+<div class="card hero">
+  <div class="choco-row">🍫 🍩 🍪 🍫 🍩 🍪</div>
+  <p>
+    Today is <b>9 February</b> and it’s our <b>first Chocolate Day</b> together.  
+    If I could, I would bring you <span class="silk">Dairy Milk Silk</span> and all your favorite chocolates.  
+    For now, please accept this small sweet website made only for you 🤎
+  </p>
+</div>
+
+<div class="card">
+  <h2>💌 A Small Note for You</h2>
+  <div class="note">
+    Bubu, I am far from you, and I know I can’t give you chocolates with my hands today. That hurts a little, because I really want to see your smile when you open them. But my heart is always with you. This is our first Chocolate Day, and I want to make it special in my own way. Please remember, every sweet thing reminds me of you, and I’m always grateful to have you in my life. — Love, Dudu
+  </div>
+</div>
+
+<div class="card">
+  <h2>🎁 8 Hidden Chocolate Gifts (Click to Open)</h2>
+  <p class="small">Each one is a small surprise for you, Bubu 🤍</p>
+  <div class="gifts" id="gifts">
+    <div class="gift" data-msg="🍫 A big Dairy Milk Silk for my sweetest Bubu."><div class="icon">🎁</div><div>Gift 1</div></div>
+    <div class="gift" data-msg="🤍 A tight hug, because chocolate is better with hugs."><div class="icon">🎁</div><div>Gift 2</div></div>
+    <div class="gift" data-msg="🍪 Your favorite cookies with extra love."><div class="icon">🎁</div><div>Gift 3</div></div>
+    <div class="gift" data-msg="💌 A small love note from Dudu, only for you."><div class="icon">🎁</div><div>Gift 4</div></div>
+    <div class="gift" data-msg="🌸 A promise to always try to make you smile."><div class="icon">🎁</div><div>Gift 5</div></div>
+    <div class="gift" data-msg="🧸 A cute teddy to keep you company when I’m far."><div class="icon">🎁</div><div>Gift 6</div></div>
+    <div class="gift" data-msg="🍫 One more Silk, because one is never enough."><div class="icon">🎁</div><div>Gift 7</div></div>
+    <div class="gift" data-msg="💖 My heart, always yours, today and every day."><div class="icon">🎁</div><div>Gift 8</div></div>
+  </div>
+</div>
+
+<div class="card hero">
+  <p>
+    Even if I’m far, my feelings are close.  
+    Happy Chocolate Day, my Bubu 🍫🤍  
+    — Yours, Dudu
+  </p>
+</div>
+
+<footer>
+  Made with 🤍 & 🍫 by Dudu for Bubu
+</footer>
+
+<script>
+  // Opening screen
+  const openBtn = document.getElementById("openBtn");
+  const opening = document.getElementById("opening");
+  openBtn.addEventListener("click", ()=>{
+    opening.classList.add("hide");
+  });
+
+  // Gifts
+  const gifts = document.querySelectorAll(".gift");
+  gifts.forEach(g=>{
+    g.addEventListener("click", ()=>{
+      if(g.classList.contains("open")) return;
+      g.classList.add("open");
+      const msg = g.getAttribute("data-msg");
+      g.innerHTML = `<div class="icon">🍫</div><div style="margin-top:8px;">${msg}</div>`;
+    });
+  });
+</script>
+
+</body>
+</html>
